@@ -1,0 +1,50 @@
+Single-Source-Retrieval/
+│
+├── app/
+│   ├── main.py                         
+│   ├── config.py                       # Environment variables & API keys
+│   │
+│   ├── agents/
+│   │   ├── agent.py                    # LangChain agent creation
+│   │   └── prompts.py                  # System prompt
+│   │
+│   ├── tools/
+│   │   ├── search_tool.py              # SerpAPI search tool
+│   │   ├── weather_tool.py             # OpenWeatherMap tool
+│   │   └── rag_tool.py                 # PDF retrieval tool
+│   │
+│   ├── services/
+│   │   ├── document_processor.py       # Load PDF & split into chunks
+│   │   ├── embeddings.py               # HuggingFace embedding model
+│   │   ├── vectorstore.py              # FAISS creation & retriever
+│   │   ├── llm.py                      # OpenRouter LLM initialization
+│   │   └── summarizer.py               # Conversation summarization
+│   │
+│   ├── memory/
+│   │   ├── full_history.py             # Complete chat history
+│   │   ├── sliding_window.py           # Last-N messages
+│   │   └── summary_memory.py           # Summary + recent messages
+│   │
+│   ├── utils/
+│   │   ├── helpers.py                  # Common helper functions
+│   │   └── message_formatter.py        # message_to_text() etc.
+│   │
+│   └── data/
+│       ├── pdfs/                       # Uploaded PDFs
+│       └── faiss_index/                # Saved FAISS indexes (optional)
+│
+├── notebooks/
+│   └── demo.ipynb                      # Original Colab notebook (optional)
+│
+├── tests/
+│   ├── test_rag.py
+│   ├── test_tools.py
+│   ├── test_agent.py
+│   └── test_memory.py
+│
+├── requirements.txt
+├── .env.example
+├── .env
+├── .gitignore
+├── README.md
+└── run.py                             # Starts the chatbot
